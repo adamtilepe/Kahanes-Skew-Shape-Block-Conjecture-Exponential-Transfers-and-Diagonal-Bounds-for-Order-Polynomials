@@ -119,7 +119,7 @@ For fixed $k$, the number of arithmetic operations is polynomial in $n$. The tra
 
 ## 9. Lean formalization
 
-The mathematical development is in [`TheoremesL3/Kahane_Formalisation.lean`](TheoremesL3/Kahane_Formalisation.lean). The file is organized by dependency, with headings and documentation identifying manuscript results. The table gives representative declaration names (without namespace prefixes), as documented in Appendix C.
+The mathematical development is in [`Kahane_Formalisation.lean`](Kahane_Formalisation.lean). The file is organized by dependency, with headings and documentation identifying manuscript results. The table gives representative declaration names (without namespace prefixes), as documented in Appendix C.
 
 | Manuscript | Representative Lean declarations |
 | --- | --- |
@@ -169,8 +169,8 @@ Clone this repository and run the following from its root:
 
 ```bash
 lake exe cache get
-lake build +TheoremesL3.Kahane_Formalisation
-lake env leanchecker TheoremesL3.Kahane_Formalisation
+lake build +Kahane_Formalisation
+lake env leanchecker Kahane_Formalisation
 ```
 
 The Mathlib cache avoids rebuilding all of Mathlib from source. The toolchain and dependency revisions are pinned; do not run `lake update` unless you intend to change the dependency environment. On the documented Apple Silicon clean-project run with the Mathlib cache, the build took about 267 seconds, elaboration and the exhaustive audit about 426 seconds, and kernel replay about 75 seconds. Actual times depend on the machine.

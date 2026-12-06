@@ -1,8 +1,8 @@
-name = "TheoremesL3"
-defaultTargets = ["TheoremesL3"]
+name = "Kahane_Formalisation"
+defaultTargets = ["Kahane_Formalisation"]
 
 [[lean_lib]]
-name = "TheoremesL3"
+name = "Kahane_Formalisation"
 
 [[require]]
 name = "mathlib"

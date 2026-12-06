@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "TheoremesL3",
+  "name": "Kahane_Formalisation",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }
