@@ -112,8 +112,14 @@ Use $k$ ordered thresholds $0<z_1<\cdots<z_k<1$, with gaps $g_0=z_1$, $g_j=z_{j+
 
 Let $C_D^{(k)}(\mathbf a)$ count accepted marked trajectories with exponent vector $\mathbf a$ and put $Q_D^{(k)}(\mathbf g)=\sum_{\mathbf a}C_D^{(k)}(\mathbf a)\mathbf g^{\mathbf a}$. For a connected diagram and $1\le k\le n$, Fubini and the Dirichlet integral give
 
-$$e_k(D)=\int_{0<z_1<\cdots<z_k<1}Q_D^{(k)}(\mathbf g)\,d\mathbf z
-=\sum_{\mathbf a}C_D^{(k)}(\mathbf a)\frac{a_0!\cdots a_k!}{(k+a_0+\cdots+a_k)!}.$$
+```math
+\begin{aligned}
+e_k(D)
+&=\int_{0<z_1<\cdots<z_k<1} Q_D^{(k)}(\mathbf{g})\,d\mathbf{z}\\
+&=\sum_{\mathbf{a}} C_D^{(k)}(\mathbf{a})
+\frac{a_0!\cdots a_k!}{(k+a_0+\cdots+a_k)!}.
+\end{aligned}
+```
 
 For fixed $k$, the number of arithmetic operations is polynomial in $n$. The transfer computes joint root probabilities at specified cells by restricting marked transitions; disconnected components factor independently. The horizontal domino gives $E_D(t)=1+\frac32t+\frac12t^2$.
 
