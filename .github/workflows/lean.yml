@@ -1,0 +1,52 @@
+name: Lean Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Formal Proof Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    env:
+      LEAN_NUM_THREADS: "2"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify source integrity
+        run: sha256sum -c SHA256SUMS
+
+      - name: Set up Lean and Mathlib
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          use-mathlib-cache: true
+          use-github-cache: false
+
+      - name: Compile formalization
+        shell: bash
+        run: |
+          set -o pipefail
+          lake build +Kahane_Formalisation 2>&1 | tee build.log
+          if grep -E '^[[:space:]]*(warning|error):' build.log; then
+            exit 1
+          fi
+
+      - name: Kernel replay
+        run: lake env leanchecker Kahane_Formalisation
+
+      - name: Verify final integrity
+        run: |
+          sha256sum -c SHA256SUMS
+          git diff --exit-code
