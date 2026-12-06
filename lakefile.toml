@@ -1,0 +1,11 @@
+name = "TheoremesL3"
+defaultTargets = ["TheoremesL3"]
+
+[[lean_lib]]
+name = "TheoremesL3"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "1f414401f69059aa7eead47b53ee40bd38455eeb"
